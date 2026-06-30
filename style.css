@@ -132,7 +132,7 @@ header {
     .desktop-links, .btn-call { display: none; }
     .burger-menu { display: block; }
     header { top: 10px; }
-    .hero-content h1 { font-size: 2.5rem; }
+    .hero-content h1 { font-size: 1.5rem; }
     .hero-actions { flex-direction: column; align-items: center; }
 }
 
@@ -673,10 +673,98 @@ header {
 
 @media (max-width: 500px) {
     .glass-gallery {
-        grid-template-columns: repeat(2, 1fr); /* صورتين في الصف لجعلها مثل الانستجرام */
+        grid-template-columns: repeat(1, 1fr); /* صورتين في الصف لجعلها مثل الانستجرام */
         padding: 5px;
     }
     .glass-frame {
         border-radius: 15px;
+    }
+}
+/* الأزرار العائمة */
+.floating-contact {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 9999; /* لضمان ظهورها فوق كل شيء */
+}
+
+.fab {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    font-size: 1.8rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+/* زر الواتساب - لون أخضر زجاجي */
+.fab.whatsapp {
+    background: #25D366;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: pulse-whatsapp 2s infinite;
+}
+
+/* زر الاتصال - لون الموقع الرسمي (بترولي) */
+.fab.phone {
+    background: var(--primary); /* اللون الأساسي للموقع */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ليبل (Label) يظهر عند التمرير */
+.fab-label {
+    position: absolute;
+    right: 75px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.fab:hover .fab-label {
+    opacity: 1;
+    visibility: visible;
+    right: 70px;
+}
+
+.fab:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* أنميشن النبض للواتساب */
+@keyframes pulse-whatsapp {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* تنسيق الموبايل - تصغير الأزرار قليلاً */
+@media (max-width: 768px) {
+    .floating-contact {
+        bottom: 20px;
+        right: 20px;
+    }
+    .fab {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    .fab-label {
+        display: none; /* إخفاء الليبل في الموبايل */
     }
 }
